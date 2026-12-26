@@ -2,7 +2,12 @@ package com.redsmods.sound_physics_perfected.mixin.client;
 
 import com.redsmods.sound_physics_perfected.RaycastingHelper;
 import com.redsmods.sound_physics_perfected.acoustic.mc.AcousticPipeline;
+import com.redsmods.sound_physics_perfected.acoustic.mc.SoundBurstOptimizer;
+import com.redsmods.sound_physics_perfected.compat.ModCompat;
 import com.redsmods.sound_physics_perfected.config.Config;
+import com.redsmods.sound_physics_perfected.soundscape.AmbientSoundscapeEngine;
+import com.redsmods.sound_physics_perfected.soundscape.PresenceFootstepEngine;
+import com.redsmods.sound_physics_perfected.soundscape.ResourcePackPresetManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.client.sounds.ChannelAccess;
@@ -32,16 +37,36 @@ public abstract class SoundSystemMixin {
     private Map<SoundInstance, ChannelAccess.ChannelHandle> instanceToChannel;
 
     //? if <1.21.6 {
-    @Inject(method = "play(Lnet/minecraft/client/resources/sounds/SoundInstance;)V", at = @At("HEAD"))
+    @Inject(method = "play(Lnet/minecraft/client/resources/sounds/SoundInstance;)V", at = @At("HEAD"), cancellable = true)
     private void onSoundPlay(SoundInstance sound, CallbackInfo ci) {
     //?} else {
-    /*@Inject(method = "play(Lnet/minecraft/client/resources/sounds/SoundInstance;)Lnet/minecraft/client/sounds/SoundEngine$PlayResult;", at = @At("HEAD"))
+    /*@Inject(method = "play(Lnet/minecraft/client/resources/sounds/SoundInstance;)Lnet/minecraft/client/sounds/SoundEngine$PlayResult;", at = @At("HEAD"), cancellable = true)
     private void onSoundPlay(SoundInstance sound, CallbackInfoReturnable<SoundEngine.PlayResult> cir) {
     *///?}
         if (!fxHandler.efxInitialized) {
             fxHandler.initializeReverb();
         }
         if (sound != null) {
+            if (PresenceFootstepEngine.getInstance().shouldSuppressVanillaStep(
+                    sound.getLocation(), sound.getX(), sound.getY(), sound.getZ())) {
+                //? if <1.21.6 {
+                ci.cancel();
+                //?} else {
+                /*cir.setReturnValue(SoundEngine.PlayResult.NOT_STARTED);*/
+                //?}
+                return;
+            }
+            Minecraft mc = Minecraft.getInstance();
+            long tick = (mc != null && mc.level != null) ? mc.level.getGameTime() : 0L;
+            SoundBurstOptimizer.Decision decision = SoundBurstOptimizer.getInstance().evaluate(sound, tick);
+            if (decision != SoundBurstOptimizer.Decision.PLAY_NOW) {
+                //? if <1.21.6 {
+                ci.cancel();
+                //?} else {
+                /*cir.setReturnValue(SoundEngine.PlayResult.NOT_STARTED);*/
+                //?}
+                return;
+            }
             AcousticPipeline.getInstance().setLastSoundMetadata(sound.getSource(), sound.getLocation());
         }
     }
@@ -61,6 +86,9 @@ public abstract class SoundSystemMixin {
         Minecraft client = Minecraft.getInstance();
         if (client == null || client.level == null || client.player == null) {
             AcousticPipeline.getInstance().clearListenerState();
+            AmbientSoundscapeEngine.getInstance().stopAll();
+            PresenceFootstepEngine.getInstance().reset();
+            SoundBurstOptimizer.getInstance().clear();
             return;
         }
         if (!fxHandler.efxInitialized) {
@@ -69,6 +97,11 @@ public abstract class SoundSystemMixin {
         if (paused) {
             return;
         }
+
+        // 0. Drain any burst-deferred sounds smoothly across ticks & tick built-in soundscapes/footsteps
+        SoundBurstOptimizer.getInstance().drainDeferred((SoundEngine) (Object) this, client.level.getGameTime());
+        AmbientSoundscapeEngine.getInstance().tick(client.level, client.player);
+        PresenceFootstepEngine.getInstance().tick(client.level, client.player);
 
         // 1. Sync chunks incrementally into toroidal voxel snapshot & update listener metrics
         RaycastingHelper.castBouncingRaysAndDetectSFX(client.level, client.player);
@@ -108,11 +141,16 @@ public abstract class SoundSystemMixin {
 
     @Inject(method = "destroy()V", at = @At("HEAD"))
     private void onAudioEngineStop(CallbackInfo ci) {
+        AmbientSoundscapeEngine.getInstance().stopAll();
+        PresenceFootstepEngine.getInstance().reset();
+        SoundBurstOptimizer.getInstance().clear();
         fxHandler.cleanupEFXResources();
     }
 
     @Inject(method = "loadLibrary()V", at = @At("TAIL"))
     private void onAudioEngineStart(CallbackInfo ci) {
+        ModCompat.init();
+        ResourcePackPresetManager.refreshIfChanged();
         fxHandler.efxInitialized = false;
         fxHandler.initializeReverb();
         AcousticPipeline.getInstance().ensureStarted();

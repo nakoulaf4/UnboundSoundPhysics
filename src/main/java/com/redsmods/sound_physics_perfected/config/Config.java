@@ -122,6 +122,8 @@ public class Config {
                 Config parsed = FALLBACK_GSON.fromJson(jr, Config.class);
                 if (parsed != null) {
                     if (parsed.acousticBackend == null) parsed.acousticBackend = AcousticBackendMode.AUTO;
+                    if (parsed.soundscapePreset == null) parsed.soundscapePreset = SoundscapePreset.UNBOUND_ALL_IN_ONE;
+                    if (parsed.activeResourcePackPreset == null) parsed.activeResourcePackPreset = "AUTO";
                     if (parsed.attenuationType == null) parsed.attenuationType = RedsAttenuationType.VERCIDIUM_LINEAR;
                     if (parsed.debug == null) parsed.debug = DebugType.OFF;
                     if (parsed.reverbTuning == null) parsed.reverbTuning = DebugType.OFF;
@@ -220,6 +222,68 @@ public class Config {
 
     @SerialEntry public int soundUpdateInterval = 4;
     @SerialEntry public boolean evaluateAmbientSounds = false;
+
+    // Channel Pool Expansion & Burst Optimization (SoundUnbound-inspired clean implementation)
+    @AutoGen(category = "general", group = "engine")
+    @Boolean(formatter = Boolean.Formatter.ON_OFF, colored = true)
+    @SerialEntry public boolean expandAudioChannels = true;
+
+    @AutoGen(category = "general", group = "engine")
+    @IntSlider(min = 255, max = 512, step = 16)
+    @SerialEntry public int maxStaticChannels = 512;
+
+    @AutoGen(category = "general", group = "engine")
+    @IntSlider(min = 8, max = 32, step = 2)
+    @SerialEntry public int maxStreamingChannels = 24;
+
+    @AutoGen(category = "general", group = "engine")
+    @Boolean(formatter = Boolean.Formatter.ON_OFF, colored = true)
+    @SerialEntry public boolean enableBurstOptimization = true;
+
+    @AutoGen(category = "general", group = "engine")
+    @IntSlider(min = 1, max = 16, step = 1)
+    @SerialEntry public int maxIdenticalSoundsPerTick = 4;
+
+    @AutoGen(category = "general", group = "engine")
+    @IntSlider(min = 8, max = 128, step = 4)
+    @SerialEntry public int maxSoundStartsPerTick = 32;
+
+    // Built-in Soundscapes, Footsteps & Auto-Detected Resource Pack Presets
+    @AutoGen(category = "soundscapes", group = "presets")
+    @EnumCycler
+    @SerialEntry public SoundscapePreset soundscapePreset = SoundscapePreset.UNBOUND_ALL_IN_ONE;
+
+    @AutoGen(category = "soundscapes", group = "presets")
+    @Boolean(formatter = Boolean.Formatter.ON_OFF, colored = true)
+    @SerialEntry public boolean autoDetectSoundResourcePacks = true;
+
+    @AutoGen(category = "soundscapes", group = "presets")
+    @StringField
+    @SerialEntry public String activeResourcePackPreset = "AUTO";
+
+    @AutoGen(category = "soundscapes", group = "volumes")
+    @FloatSlider(min = 0.0f, max = 2.0f, step = 0.05f)
+    @SerialEntry public float ambientVolume = 0.75f;
+
+    @AutoGen(category = "soundscapes", group = "volumes")
+    @FloatSlider(min = 0.0f, max = 2.0f, step = 0.05f)
+    @SerialEntry public float weatherVolume = 0.85f;
+
+    @AutoGen(category = "soundscapes", group = "volumes")
+    @FloatSlider(min = 0.0f, max = 2.0f, step = 0.05f)
+    @SerialEntry public float footstepsVolume = 0.80f;
+
+    @AutoGen(category = "soundscapes", group = "volumes")
+    @Boolean(formatter = Boolean.Formatter.ON_OFF, colored = true)
+    @SerialEntry public boolean enablePresenceFootsteps = true;
+
+    @AutoGen(category = "soundscapes", group = "volumes")
+    @Boolean(formatter = Boolean.Formatter.ON_OFF, colored = true)
+    @SerialEntry public boolean suppressVanillaFootsteps = true;
+
+    @AutoGen(category = "soundscapes", group = "volumes")
+    @Boolean(formatter = Boolean.Formatter.ON_OFF, colored = true)
+    @SerialEntry public boolean indoorRainMuffling = true;
 
     // Original settings
     @AutoGen(category = "general", group = "main")

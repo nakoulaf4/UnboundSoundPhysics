@@ -6,6 +6,8 @@ import com.redsmods.sound_physics_perfected.SoundPhysicsPerfected;
 import com.redsmods.sound_physics_perfected.acoustic.core.*;
 import com.redsmods.sound_physics_perfected.config.AcousticBackendMode;
 import com.redsmods.sound_physics_perfected.config.Config;
+import com.redsmods.sound_physics_perfected.soundscape.AmbientSoundscapeEngine;
+import com.redsmods.sound_physics_perfected.soundscape.ResourcePackPresetManager;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundSource;
 import org.lwjgl.openal.AL10;
@@ -469,8 +471,11 @@ public final class AcousticPipeline {
         long total = hits + misses;
         float hitPct = total > 0 ? (100.0f * hits / total) : 100.0f;
         int sends = RaycastingHelper.fxHandler != null ? RaycastingHelper.fxHandler.getMaxAuxSends() : 0;
+        Config cfg = Config.getInstance();
+        String presetName = (cfg != null && cfg.soundscapePreset != null) ? cfg.soundscapePreset.key() : "unbound_all_in_one";
+        AmbientSoundscapeEngine amb = AmbientSoundscapeEngine.getInstance();
         return String.format(Locale.ROOT,
-                "Unbound Sound Physics: %s (%d aux buses) | Eval: %.1f us | Sections: %d | Cache: %.1f%% (%d/%d) | Last: %s",
+                "Unbound Sound Physics: %s (%d aux buses) | Eval: %.1f us | Sec: %d | Cache: %.1f%% (%d/%d) | Preset: %s (loops=%d, packs=%d) | Burst: %s | Last: %s",
                 snap.backendName,
                 sends,
                 evalUs,
@@ -478,6 +483,10 @@ public final class AcousticPipeline {
                 hitPct,
                 hits,
                 total,
+                presetName,
+                amb.getActiveLoopCount(),
+                ResourcePackPresetManager.getDetectedPresets().size(),
+                SoundBurstOptimizer.getInstance().formatTelemetry(),
                 lastEvalSummary);
     }
 

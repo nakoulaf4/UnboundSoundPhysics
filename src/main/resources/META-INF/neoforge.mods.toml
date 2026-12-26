@@ -29,5 +29,12 @@ side = "CLIENT"
 modId = "yet_another_config_lib_v3"
 type = "optional"
 versionRange = "[${yacl_version},)"
-ordering = "BEFORE"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.${id}]]
+modId = "sound_physics_remastered"
+type = "incompatible"
+versionRange = "*"
+ordering = "NONE"
 side = "CLIENT"

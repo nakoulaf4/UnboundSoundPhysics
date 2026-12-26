@@ -55,11 +55,21 @@ def verify_natives(jar_path: Path) -> None:
         raise RuntimeError(f"{jar_path.name} is missing native binaries: {missing}")
 
 
+def verify_audio(jar_path: Path) -> None:
+    with zipfile.ZipFile(jar_path, "r") as zf:
+        names = zf.namelist()
+    has_sounds_json = "assets/unbound_sound_physics/sounds.json" in names
+    ogg_count = sum(1 for n in names if n.startswith("assets/unbound_sound_physics/sounds/") and n.endswith(".ogg"))
+    if not has_sounds_json or ogg_count < 100:
+        raise RuntimeError(f"{jar_path.name} is missing bundled audio pack (sounds.json={has_sounds_json}, oggs={ogg_count})")
+
+
 def build_universal_jar(
     mc_ver: str,
     loaders: dict[str, tuple[str, str, Path]],
     out_dir: Path,
     check_natives: bool,
+    check_audio: bool,
 ) -> Path:
     if "fabric" not in loaders:
         raise RuntimeError(f"Missing fabric JAR for Minecraft {mc_ver}")
@@ -73,6 +83,9 @@ def build_universal_jar(
     if check_natives:
         verify_natives(fabric_jar)
         verify_natives(fml_jar)
+    if check_audio:
+        verify_audio(fabric_jar)
+        verify_audio(fml_jar)
 
     fabric_inner = f"META-INF/jars/{fabric_jar.name}"
     fml_inner = f"META-INF/jars/{fml_jar.name}"
@@ -109,7 +122,7 @@ def build_universal_jar(
         "name": "Unbound Sound Physics (Universal)",
         "description": "Universal multi-loader container for Unbound Sound Physics.",
         "authors": ["nakoulaf4"],
-        "license": "MIT",
+        "license": "GPL-3.0-only",
         "environment": "client",
         "custom": {
             "modmenu": {
@@ -145,6 +158,7 @@ def main() -> int:
     parser.add_argument("--versions-dir", type=Path, default=Path("versions"))
     parser.add_argument("--out-dir", type=Path, default=Path("dist-universal"))
     parser.add_argument("--verify-natives", action="store_true")
+    parser.add_argument("--verify-audio", action="store_true")
     parser.add_argument("--expected-count", type=int, default=0)
     args = parser.parse_args()
 
@@ -156,7 +170,7 @@ def main() -> int:
     outputs: list[Path] = []
     for mc_ver in sorted(grouped.keys()):
         loaders = grouped[mc_ver]
-        out_jar = build_universal_jar(mc_ver, loaders, args.out_dir, args.verify_natives)
+        out_jar = build_universal_jar(mc_ver, loaders, args.out_dir, args.verify_natives, args.verify_audio)
         loader_list = " + ".join(sorted(loaders.keys()))
         size_mb = out_jar.stat().st_size / (1024.0 * 1024.0)
         print(f"Built {out_jar.name} ({loader_list}, {size_mb:.2f} MB)")

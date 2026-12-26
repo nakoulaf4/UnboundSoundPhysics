@@ -42,6 +42,15 @@
         "auto": "Auto (Rust + Java Fallback)",
         "native_only": "Native Only (Rust + JNI)",
         "java_only": "Java Only (Fallback)"
+      },
+      "SoundscapePreset": {
+        "unbound_all_in_one": "Unbound All-in-One (Combined)",
+        "ambient_sounds": "AmbientSounds",
+        "atmosfera": "Atmosfera",
+        "presence_footsteps": "Presence Footsteps",
+        "dynamic_surroundings": "Dynamic Surroundings Style",
+        "immersive_weather": "Immersive Weather",
+        "vanilla_acoustic": "Vanilla Acoustic Only"
       }
     },
     "${id}:config": {
@@ -52,6 +61,11 @@
           "main": "Main",
           "permeation": "Permeation",
           "doppler": "Doppler"
+        },
+        "soundscapes": "Soundscapes & Presets",
+        "soundscapes.group": {
+          "presets": "Presets & Resource Packs",
+          "volumes": "Volumes & Footsteps"
         },
         "reverb_tuning": "Reverb Config",
         "reverb_tuning.group": {
@@ -263,7 +277,39 @@
       "soundDirectionEvaluation": "Sound Direction Redirection",
       "soundDirectionEvaluation.description": "Redirects occluded sounds toward doorways and corridors",
       "updateMovingSounds": "Update Moving Sounds",
-      "updateMovingSounds.description": "Continuously re-evaluates long and moving sounds"
+      "updateMovingSounds.description": "Continuously re-evaluates long and moving sounds",
+
+      "expandAudioChannels": "Expand OpenAL Channels",
+      "expandAudioChannels.description": "Raises Minecraft's static (255 -> 512) and streaming (8 -> 32) channel pools so ambient loops and dense combat never cut out",
+      "maxStaticChannels": "Max Static Channels",
+      "maxStaticChannels.description": "Maximum simultaneous 3D sound channels requested from OpenAL Soft",
+      "maxStreamingChannels": "Max Streaming Channels",
+      "maxStreamingChannels.description": "Maximum simultaneous streaming channels for ambient loops, weather, music, and jukeboxes",
+      "enableBurstOptimization": "Sound Burst Optimization",
+      "enableBurstOptimization.description": "Coalesces duplicate sound bursts in the same 2x2x2 block cell and paces extreme startup spikes across ticks",
+      "maxIdenticalSoundsPerTick": "Max Identical Sounds / Tick",
+      "maxIdenticalSoundsPerTick.description": "Maximum identical overlapping sounds allowed in the same 2x2x2 area per tick",
+      "maxSoundStartsPerTick": "Max Sound Starts / Tick",
+      "maxSoundStartsPerTick.description": "Per-tick startup budget before excess non-critical sounds are paced to the next tick",
+
+      "soundscapePreset": "Soundscape Preset",
+      "soundscapePreset.description": "Selects built-in ambient, weather, and footstep layers (Unbound All-in-One combines AmbientSounds, Atmosfera, and Presence Footsteps without overlap)",
+      "autoDetectSoundResourcePacks": "Auto-Detect Sound Resource Packs",
+      "autoDetectSoundResourcePacks.description": "Automatically registers user-installed sound resource packs as presets and avoids overlapping layers",
+      "activeResourcePackPreset": "Active Resource Pack Preset",
+      "activeResourcePackPreset.description": "AUTO uses any enabled sound resource pack, or specify a pack ID via /usp preset <name>",
+      "ambientVolume": "Ambient Soundscape Volume",
+      "ambientVolume.description": "Volume multiplier for built-in biome, cave, and wildlife ambience",
+      "weatherVolume": "Weather Volume",
+      "weatherVolume.description": "Volume multiplier for rain, wind, and storm layers",
+      "footstepsVolume": "Footsteps Volume",
+      "footstepsVolume.description": "Volume multiplier for surface-aware Presence Footsteps audio",
+      "enablePresenceFootsteps": "Enable Presence Footsteps",
+      "enablePresenceFootsteps.description": "Plays surface-aware footsteps, landings, and foliage brush sounds through the 3D acoustic raytracer",
+      "suppressVanillaFootsteps": "Replace Vanilla Footsteps",
+      "suppressVanillaFootsteps.description": "Mutes duplicate vanilla player footsteps when Presence Footsteps is active",
+      "indoorRainMuffling": "Indoor Rain Muffling",
+      "indoorRainMuffling.description": "Uses Rust raytracer room enclosure to smoothly muffle outdoor rain and wind when stepping indoors"
     }
   }
 }

@@ -177,5 +177,8 @@ public final class ClientWorldBridge {
         trackedLevel = null;
         resetTracking();
         SYNC_QUEUE.requestClear();
+        com.redsmods.sound_physics_perfected.soundscape.AmbientSoundscapeEngine.getInstance().stopAll();
+        com.redsmods.sound_physics_perfected.soundscape.PresenceFootstepEngine.getInstance().reset();
+        SoundBurstOptimizer.getInstance().clear();
     }
 }

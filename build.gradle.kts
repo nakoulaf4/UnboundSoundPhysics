@@ -283,6 +283,7 @@ tasks.named("remapJar") {
 
 val skipCargoBuild = (findProperty("skipCargoBuild")?.toString()?.toBoolean() == true)
 val nativeGeneratedRoot = rootProject.layout.buildDirectory.dir("generated-natives")
+val audioGeneratedRoot = rootProject.layout.buildDirectory.dir("generated-audio")
 
 val buildRustNativeTask = rootProject.tasks.findByName("buildRustNative")
     ?: rootProject.tasks.register("buildRustNative") {
@@ -333,6 +334,9 @@ val buildRustNativeTask = rootProject.tasks.findByName("buildRustNative")
 tasks.processResources {
     dependsOn(buildRustNativeTask)
     from(nativeGeneratedRoot)
+    if (audioGeneratedRoot.get().asFile.exists()) {
+        from(audioGeneratedRoot)
+    }
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     val props = buildMap {
         put("id", mod.id)

@@ -161,7 +161,13 @@ jobs:
           java -cp benchmarks/build-core:benchmarks/build:src/main/resources LoaderAndFallbackTest with-resource
           java -cp benchmarks/build-core:benchmarks/build LoaderAndFallbackTest no-resource
 
-      - name: Build all Stonecutter mod targets with bundled natives
+      - name: Install ffmpeg and fetch compressed open-license audio pack
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python3 scripts/fetch_audio_assets.py --out build/generated-audio
+
+      - name: Build all Stonecutter mod targets with bundled natives and audio
         run: |
           chmod +x gradlew
           ./gradlew build -PskipCargoBuild=true --no-daemon --max-workers=2
@@ -174,9 +180,9 @@ jobs:
           done
           ls -lh dist-jars/
 
-      - name: Package universal multi-loader JARs and verify bundled natives
+      - name: Package universal multi-loader JARs and verify bundled natives and audio
         run: |
-          python3 scripts/package_universal.py --versions-dir versions --out-dir dist-universal --verify-natives --expected-count 5
+          python3 scripts/package_universal.py --versions-dir versions --out-dir dist-universal --verify-natives --verify-audio --expected-count 5
           ls -lh dist-universal/
 
       - name: Upload universal release JARs

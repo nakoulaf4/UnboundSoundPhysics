@@ -2,8 +2,12 @@ package com.redsmods.sound_physics_perfected.mixin.client;
 
 import com.redsmods.sound_physics_perfected.acoustic.mc.AcousticMaterialClassifier;
 import com.redsmods.sound_physics_perfected.acoustic.mc.AcousticPipeline;
+import com.redsmods.sound_physics_perfected.compat.ModCompat;
 import com.redsmods.sound_physics_perfected.config.AcousticBackendMode;
 import com.redsmods.sound_physics_perfected.config.Config;
+import com.redsmods.sound_physics_perfected.config.SoundscapePreset;
+import com.redsmods.sound_physics_perfected.soundscape.AmbientSoundscapeEngine;
+import com.redsmods.sound_physics_perfected.soundscape.ResourcePackPresetManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.network.chat.Component;
@@ -12,6 +16,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import java.util.List;
 import java.util.Locale;
 
 /**
@@ -51,8 +56,58 @@ public abstract class ClientCommandInterceptMixin {
             }
             case "reload" -> {
                 AcousticMaterialClassifier.invalidateCache();
+                ResourcePackPresetManager.forceRescan();
                 pipeline.requestBackendReload();
-                mc.player.displayClientMessage(Component.literal("[USP] Reloaded acoustic engine & invalidated block cache."), false);
+                mc.player.displayClientMessage(Component.literal("[USP] Reloaded acoustic engine, block cache, and resource pack presets."), false);
+            }
+            case "presets" -> {
+                ResourcePackPresetManager.forceRescan();
+                StringBuilder sb = new StringBuilder("[USP] Built-in presets: ");
+                for (SoundscapePreset p : SoundscapePreset.values()) {
+                    if (p == cfg.soundscapePreset) sb.append('*');
+                    sb.append(p.key()).append(" ");
+                }
+                List<ResourcePackPresetManager.DetectedPackPreset> packs = ResourcePackPresetManager.getDetectedPresets();
+                if (packs.isEmpty()) {
+                    sb.append("| Detected sound resource packs: none");
+                } else {
+                    sb.append("| Auto-detected resource pack presets (").append(packs.size()).append("): ");
+                    for (ResourcePackPresetManager.DetectedPackPreset pack : packs) {
+                        sb.append(pack.enabled ? "[ON] " : "[OFF] ")
+                                .append(pack.presetKey).append(" (").append(pack.oggCount).append(" oggs, ").append(pack.kind).append("); ");
+                    }
+                }
+                mc.player.displayClientMessage(Component.literal(sb.toString()), false);
+            }
+            case "preset" -> {
+                if (parts.length < 3) {
+                    mc.player.displayClientMessage(Component.literal("[USP] Active preset: " + cfg.soundscapePreset.key()
+                            + " | Resource pack preset: " + cfg.activeResourcePackPreset
+                            + ". Use /usp presets or /usp preset <name>"), false);
+                    return;
+                }
+                String arg = trimmed.substring(trimmed.indexOf(parts[2])).trim();
+                SoundscapePreset builtIn = SoundscapePreset.fromName(arg);
+                if (builtIn != null) {
+                    cfg.soundscapePreset = builtIn;
+                    cfg.activeResourcePackPreset = "AUTO";
+                    Config.save();
+                    AmbientSoundscapeEngine.getInstance().stopAll();
+                    mc.player.displayClientMessage(Component.literal("[USP] Switched soundscape preset to " + builtIn.key() + "."), false);
+                    return;
+                }
+                ResourcePackPresetManager.DetectedPackPreset matched = ResourcePackPresetManager.activatePackPreset(arg);
+                if (matched != null) {
+                    mc.player.displayClientMessage(Component.literal("[USP] Activated resource pack preset: "
+                            + matched.displayName + " (" + matched.oggCount + " sounds, " + matched.kind + ")."), false);
+                    return;
+                }
+                mc.player.displayClientMessage(Component.literal("[USP] Unknown preset '" + arg + "'. Run /usp presets to list all options."), false);
+            }
+            case "compat" -> {
+                ResourcePackPresetManager.forceRescan();
+                mc.player.displayClientMessage(Component.literal("[USP] External mods: " + ModCompat.formatSummary()
+                        + " | Detected sound packs: " + ResourcePackPresetManager.getDetectedPresets().size()), false);
             }
             case "backend" -> {
                 if (parts.length < 3) {
@@ -72,7 +127,7 @@ public abstract class ClientCommandInterceptMixin {
                 pipeline.requestBackendReload();
                 mc.player.displayClientMessage(Component.literal("[USP] Switched backend mode to " + cfg.acousticBackend + "."), false);
             }
-            default -> mc.player.displayClientMessage(Component.literal("[USP] Commands: /usp status | /usp backend <auto|native|java> | /usp overlay | /usp reload"), false);
+            default -> mc.player.displayClientMessage(Component.literal("[USP] Commands: /usp status | /usp presets | /usp preset <name> | /usp compat | /usp backend <auto|native|java> | /usp overlay | /usp reload"), false);
         }
     }
 }

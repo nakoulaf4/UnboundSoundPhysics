@@ -9,6 +9,9 @@
 	],
 	"contributors": [
 		"RedLife (Original Sound Physics Perfected, MIT)",
+		"CreativeMD (AmbientSounds audio assets, LGPL-3.0)",
+		"Haven-King & Leclowndu93150 (Atmosfera ambient assets, Apache-2.0)",
+		"Sollace & PaintNinja (Presence Footsteps assets, MIT)",
 		"Souldbminer",
 		"Tellinq"
 	],
@@ -32,7 +35,7 @@
 		"fabric-api": "*"
 	},
 	"breaks": {
-
+		"sound_physics_remastered": "*"
 	},
 	"suggests": {
 		"yet_another_config_lib_v3": ">=${yacl_version}",
