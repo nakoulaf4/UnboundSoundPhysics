@@ -13,10 +13,11 @@ A high-performance acoustic raytracing, OpenAL channel optimization, and integra
 - **Expanded Audio Channels & Burst Pacing**:
   - Raises OpenAL Soft static (`255 -> 512`) and streaming (`8 -> 32`) channel pools so ambient loops, weather, footsteps, and combat never starve or cut out.
   - Zero-allocation per-tick duplicate burst coalescing (`2x2x2` cell) and startup pacing across ticks to eliminate main-thread stutters during explosions or dense mob farms.
-- **Built-in Soundscapes, Weather & Footsteps (No Extra Downloads)**:
-  - Bundles compressed Ogg Vorbis audio from **AmbientSounds** (LGPL-3.0), **Atmosfera** (Apache-2.0, ambient loops only), and **Presence Footsteps** (MIT).
-  - **Selectable Presets**: `unbound_all_in_one` (combined without overlap), `ambient_sounds`, `atmosfera`, `presence_footsteps`, `dynamic_surroundings`, `immersive_weather`, and `vanilla_acoustic`.
-  - Uses the Rust raytracer's live room-enclosure metric to muffle outdoor wind and rain when stepping indoors.
+- **5 Independent Built-in Audio Modules (Mix & Match Freely)**:
+  - Bundles compressed Ogg Vorbis audio from **AmbientSounds** (LGPL-3.0), **Atmosfera** (Apache-2.0, ambient loops only), **Presence Footsteps** (MIT), and **Dynamic Surroundings** (MIT — biome beds, 36-file surface-aware weather bank, waterfalls, village ambience, cave slides, wildlife, and armor footsteps).
+  - **Custom Mix (`custom_mix`, default)**: Toggle any combination independently in YACL or via `/usp toggle` / `/usp mix` (e.g. `AmbientSounds + Presence Footsteps`, `Dynamic Surroundings + Immersive Weather`, `Atmosfera` only, or all 5 together), each with its own volume slider and automatic headroom balancing.
+  - **Quick Presets**: `custom_mix`, `unbound_all_in_one`, `ambient_sounds`, `atmosfera`, `presence_footsteps`, `dynamic_surroundings`, `immersive_weather`, and `vanilla_acoustic`.
+  - Surface-aware weather plays distinct rain audio on leaves, glass, metal roofs, and water, plus sandstorms/blizzards and 3D rolling thunder, muffled indoors via the Rust raytracer's live room enclosure.
 - **Automatic Resource Pack Preset Detection**:
   - Automatically scans installed resource packs for `sounds.json` and `.ogg` files and exposes them as selectable presets (`/usp presets`, `/usp preset <name>`).
   - Automatically defers overlapping built-in layers when standalone `AmbientSounds`, `Atmosfera`, `Presence Footsteps`, `SoundUnbound`, or sound resource packs (such as *Immersive Weather Sounds +* or *Dynamic Surroundings Remastered*) are installed.
@@ -25,8 +26,10 @@ A high-performance acoustic raytracing, OpenAL channel optimization, and integra
 ## Commands
 
 - `/usp status` — active backend, eval latency, loaded sections, cache hit rate, active preset, burst stats, and last evaluated sound.
-- `/usp presets` — list built-in presets and auto-detected sound resource packs.
-- `/usp preset <name>` — switch to a built-in preset or activate a detected sound resource pack.
+- `/usp presets` — list active modules, built-in presets, and auto-detected sound resource packs.
+- `/usp preset <name>` — apply a built-in preset or activate a detected sound resource pack.
+- `/usp toggle <ambient|atmosfera|ds|weather|footsteps|armor>` — toggle any audio module independently in Custom Mix mode.
+- `/usp mix <modules...>` — enable an exact custom combination (e.g. `/usp mix ambient footsteps`, `/usp mix ds weather`, `/usp mix atmosfera`).
 - `/usp compat` — inspect detected external audio mods and sound resource packs.
 - `/usp backend <auto|native|java>` — switch acoustic engine backend at runtime.
 - `/usp overlay` — toggle the F3 diagnostic line.

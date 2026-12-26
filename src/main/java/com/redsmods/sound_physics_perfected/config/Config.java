@@ -122,7 +122,7 @@ public class Config {
                 Config parsed = FALLBACK_GSON.fromJson(jr, Config.class);
                 if (parsed != null) {
                     if (parsed.acousticBackend == null) parsed.acousticBackend = AcousticBackendMode.AUTO;
-                    if (parsed.soundscapePreset == null) parsed.soundscapePreset = SoundscapePreset.UNBOUND_ALL_IN_ONE;
+                    if (parsed.soundscapePreset == null) parsed.soundscapePreset = SoundscapePreset.CUSTOM_MIX;
                     if (parsed.activeResourcePackPreset == null) parsed.activeResourcePackPreset = "AUTO";
                     if (parsed.attenuationType == null) parsed.attenuationType = RedsAttenuationType.VERCIDIUM_LINEAR;
                     if (parsed.debug == null) parsed.debug = DebugType.OFF;
@@ -248,22 +248,68 @@ public class Config {
     @IntSlider(min = 8, max = 128, step = 4)
     @SerialEntry public int maxSoundStartsPerTick = 32;
 
-    // Built-in Soundscapes, Footsteps & Auto-Detected Resource Pack Presets
+    // Built-in Soundscapes, Modular Toggles, Footsteps & Auto-Detected Resource Pack Presets
     @AutoGen(category = "soundscapes", group = "presets")
     @EnumCycler
-    @SerialEntry public SoundscapePreset soundscapePreset = SoundscapePreset.UNBOUND_ALL_IN_ONE;
+    @SerialEntry public SoundscapePreset soundscapePreset = SoundscapePreset.CUSTOM_MIX;
 
     @AutoGen(category = "soundscapes", group = "presets")
     @Boolean(formatter = Boolean.Formatter.ON_OFF, colored = true)
     @SerialEntry public boolean autoDetectSoundResourcePacks = true;
 
     @AutoGen(category = "soundscapes", group = "presets")
+    @Boolean(formatter = Boolean.Formatter.ON_OFF, colored = true)
+    @SerialEntry public boolean muteOverlappingBuiltInForResourcePacks = false;
+
+    @AutoGen(category = "soundscapes", group = "presets")
     @StringField
     @SerialEntry public String activeResourcePackPreset = "AUTO";
 
+    // Independent Module Switches (used in CUSTOM_MIX mode — mix & match any combination freely!)
+    @AutoGen(category = "soundscapes", group = "modules")
+    @Boolean(formatter = Boolean.Formatter.ON_OFF, colored = true)
+    @SerialEntry public boolean enableAmbientSounds = true;
+
+    @AutoGen(category = "soundscapes", group = "modules")
+    @Boolean(formatter = Boolean.Formatter.ON_OFF, colored = true)
+    @SerialEntry public boolean enableAtmosfera = true;
+
+    @AutoGen(category = "soundscapes", group = "modules")
+    @Boolean(formatter = Boolean.Formatter.ON_OFF, colored = true)
+    @SerialEntry public boolean enableDynamicSurroundings = true;
+
+    @AutoGen(category = "soundscapes", group = "modules")
+    @Boolean(formatter = Boolean.Formatter.ON_OFF, colored = true)
+    @SerialEntry public boolean enableImmersiveWeather = true;
+
+    @AutoGen(category = "soundscapes", group = "modules")
+    @Boolean(formatter = Boolean.Formatter.ON_OFF, colored = true)
+    @SerialEntry public boolean enablePresenceFootsteps = true;
+
+    @AutoGen(category = "soundscapes", group = "modules")
+    @Boolean(formatter = Boolean.Formatter.ON_OFF, colored = true)
+    @SerialEntry public boolean enableArmorFootsteps = true;
+
+    @AutoGen(category = "soundscapes", group = "modules")
+    @Boolean(formatter = Boolean.Formatter.ON_OFF, colored = true)
+    @SerialEntry public boolean suppressVanillaFootsteps = true;
+
+    @AutoGen(category = "soundscapes", group = "modules")
+    @Boolean(formatter = Boolean.Formatter.ON_OFF, colored = true)
+    @SerialEntry public boolean indoorRainMuffling = true;
+
+    // Independent Volume Sliders for Every Audio Module
     @AutoGen(category = "soundscapes", group = "volumes")
     @FloatSlider(min = 0.0f, max = 2.0f, step = 0.05f)
     @SerialEntry public float ambientVolume = 0.75f;
+
+    @AutoGen(category = "soundscapes", group = "volumes")
+    @FloatSlider(min = 0.0f, max = 2.0f, step = 0.05f)
+    @SerialEntry public float atmosferaVolume = 0.80f;
+
+    @AutoGen(category = "soundscapes", group = "volumes")
+    @FloatSlider(min = 0.0f, max = 2.0f, step = 0.05f)
+    @SerialEntry public float dynamicSurroundingsVolume = 0.80f;
 
     @AutoGen(category = "soundscapes", group = "volumes")
     @FloatSlider(min = 0.0f, max = 2.0f, step = 0.05f)
@@ -271,19 +317,7 @@ public class Config {
 
     @AutoGen(category = "soundscapes", group = "volumes")
     @FloatSlider(min = 0.0f, max = 2.0f, step = 0.05f)
-    @SerialEntry public float footstepsVolume = 0.80f;
-
-    @AutoGen(category = "soundscapes", group = "volumes")
-    @Boolean(formatter = Boolean.Formatter.ON_OFF, colored = true)
-    @SerialEntry public boolean enablePresenceFootsteps = true;
-
-    @AutoGen(category = "soundscapes", group = "volumes")
-    @Boolean(formatter = Boolean.Formatter.ON_OFF, colored = true)
-    @SerialEntry public boolean suppressVanillaFootsteps = true;
-
-    @AutoGen(category = "soundscapes", group = "volumes")
-    @Boolean(formatter = Boolean.Formatter.ON_OFF, colored = true)
-    @SerialEntry public boolean indoorRainMuffling = true;
+    @SerialEntry public float footstepsVolume = 0.90f;
 
     // Original settings
     @AutoGen(category = "general", group = "main")

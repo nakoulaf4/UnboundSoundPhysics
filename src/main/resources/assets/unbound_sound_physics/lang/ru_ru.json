@@ -43,12 +43,13 @@
         "java_only": "Только Java (фоллбэк)"
       },
       "SoundscapePreset": {
-        "unbound_all_in_one": "Unbound Всё-в-одном (Объединённый)",
-        "ambient_sounds": "AmbientSounds",
-        "atmosfera": "Atmosfera",
-        "presence_footsteps": "Presence Footsteps",
-        "dynamic_surroundings": "В стиле Dynamic Surroundings",
-        "immersive_weather": "Immersive Weather (Погода)",
+        "custom_mix": "Своя сборка (Свободный выбор)",
+        "unbound_all_in_one": "Unbound Всё-в-одном (Все 5 модулей)",
+        "ambient_sounds": "Только AmbientSounds",
+        "atmosfera": "Только Atmosfera",
+        "presence_footsteps": "Только Presence Footsteps",
+        "dynamic_surroundings": "Только Dynamic Surroundings",
+        "immersive_weather": "Только Immersive Weather",
         "vanilla_acoustic": "Только акустика (Ванильные звуки)"
       }
     },
@@ -64,7 +65,8 @@
         "soundscapes": "Звуковые ландшафты и пресеты",
         "soundscapes.group": {
           "presets": "Пресеты и ресурспаки",
-          "volumes": "Громкость и шаги"
+          "modules": "Звуковые модули (Свободная комбинация)",
+          "volumes": "Громкость модулей"
         },
         "reverb_tuning": "Настройка реверберации",
         "reverb_tuning.group": {
@@ -283,24 +285,40 @@
       "maxIdenticalSoundsPerTick.description": "Maximum identical overlapping sounds allowed in the same 2x2x2 area per tick",
       "maxSoundStartsPerTick": "Макс. запусков звуков / тик",
       "maxSoundStartsPerTick.description": "Per-tick startup budget before excess non-critical sounds are paced to the next tick",
-      "soundscapePreset": "Пресет звукового ландшафта",
-      "soundscapePreset.description": "Выбор встроенных слоёв эмбиента, погоды и шагов (Unbound Всё-в-одном объединяет AmbientSounds, Atmosfera и Presence Footsteps без наложения)",
+      "soundscapePreset": "Режим пресетов",
+      "soundscapePreset.description": "Режим Своя сборка (CUSTOM_MIX) позволяет свободно включать/выключать любую комбинацию из 5 звуковых модулей ниже",
       "autoDetectSoundResourcePacks": "Автоопределение звуковых ресурспаков",
-      "autoDetectSoundResourcePacks.description": "Автоматически добавляет установленные звуковые ресурспаки как пресеты и убирает конфликты слоёв",
+      "autoDetectSoundResourcePacks.description": "Автоматически добавляет установленные звуковые ресурспаки как пресеты",
+      "muteOverlappingBuiltInForResourcePacks": "Авто-отключение слоёв для ресурспаков",
+      "muteOverlappingBuiltInForResourcePacks.description": "When ON, automatically mutes built-in layers covered by an enabled sound resource pack (OFF gives full manual mixing)",
       "activeResourcePackPreset": "Активный пресет ресурспака",
-      "activeResourcePackPreset.description": "AUTO uses any enabled sound resource pack, or specify a pack ID via /usp preset <name>",
-      "ambientVolume": "Громкость эмбиента",
-      "ambientVolume.description": "Volume multiplier for built-in biome, cave, and wildlife ambience",
-      "weatherVolume": "Громкость погоды",
-      "weatherVolume.description": "Volume multiplier for rain, wind, and storm layers",
-      "footstepsVolume": "Громкость шагов",
-      "footstepsVolume.description": "Volume multiplier for surface-aware Presence Footsteps audio",
-      "enablePresenceFootsteps": "Включить Presence Footsteps",
-      "enablePresenceFootsteps.description": "Plays surface-aware footsteps, landings, and foliage brush sounds through the 3D acoustic raytracer",
+      "activeResourcePackPreset.description": "AUTO uses any enabled sound resource pack, or activate one via /usp preset <name>",
+      "enableAmbientSounds": "Модуль AmbientSounds",
+      "enableAmbientSounds.description": "Enables CreativeMD AmbientSounds biome, cave, underwater, nether, end, and 3D wildlife sounds",
+      "enableAtmosfera": "Модуль Atmosfera",
+      "enableAtmosfera.description": "Enables Atmosfera continuous stereo forest, grassland, rainforest, desert, swamp, river, shore, foliage rustle, and cave drip beds",
+      "enableDynamicSurroundings": "Модуль Dynamic Surroundings",
+      "enableDynamicSurroundings.description": "Enables OreCruncher Dynamic Surroundings biome beds, waterfalls, village ambience, cave slides, ice cracks, eagles, woodpeckers, and coyotes",
+      "enableImmersiveWeather": "Модуль Immersive Weather (Погода)",
+      "enableImmersiveWeather.description": "Enables surface-aware rain (leaves, glass, metal, water, calm/heavy), sandstorms/blizzards, and 3D rolling thunder",
+      "enablePresenceFootsteps": "Модуль Presence Footsteps (Шаги)",
+      "enablePresenceFootsteps.description": "Enables 18-surface Presence Footsteps, landings, and foliage brush sounds through the 3D acoustic raytracer",
+      "enableArmorFootsteps": "Звуки брони при ходьбе",
+      "enableArmorFootsteps.description": "Adds Dynamic Surroundings armor movement sounds (leather, chain, iron/netherite, diamond) on every step",
       "suppressVanillaFootsteps": "Заменить ванильные шаги",
       "suppressVanillaFootsteps.description": "Mutes duplicate vanilla player footsteps when Presence Footsteps is active",
       "indoorRainMuffling": "Приглушение дождя в помещении",
-      "indoorRainMuffling.description": "Uses Rust raytracer room enclosure to smoothly muffle outdoor rain and wind when stepping indoors"
+      "indoorRainMuffling.description": "Uses Rust raytracer room enclosure to smoothly muffle outdoor rain and wind when stepping indoors",
+      "ambientVolume": "Громкость AmbientSounds",
+      "ambientVolume.description": "Volume multiplier for the AmbientSounds module",
+      "atmosferaVolume": "Громкость Atmosfera",
+      "atmosferaVolume.description": "Volume multiplier for the Atmosfera module",
+      "dynamicSurroundingsVolume": "Громкость Dynamic Surroundings",
+      "dynamicSurroundingsVolume.description": "Volume multiplier for the Dynamic Surroundings module",
+      "weatherVolume": "Громкость Immersive Weather",
+      "weatherVolume.description": "Volume multiplier for rain, sandstorms, blizzards, and thunder",
+      "footstepsVolume": "Громкость шагов и брони",
+      "footstepsVolume.description": "Volume multiplier for Presence Footsteps and armor clanks"
     }
   }
 }

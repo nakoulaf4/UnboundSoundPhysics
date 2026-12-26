@@ -44,12 +44,13 @@
         "java_only": "Java Only (Fallback)"
       },
       "SoundscapePreset": {
-        "unbound_all_in_one": "Unbound All-in-One (Combined)",
-        "ambient_sounds": "AmbientSounds",
-        "atmosfera": "Atmosfera",
-        "presence_footsteps": "Presence Footsteps",
-        "dynamic_surroundings": "Dynamic Surroundings Style",
-        "immersive_weather": "Immersive Weather",
+        "custom_mix": "Custom Mix (Free Selection)",
+        "unbound_all_in_one": "Unbound All-in-One (All 5 Modules)",
+        "ambient_sounds": "AmbientSounds Only",
+        "atmosfera": "Atmosfera Only",
+        "presence_footsteps": "Presence Footsteps Only",
+        "dynamic_surroundings": "Dynamic Surroundings Only",
+        "immersive_weather": "Immersive Weather Only",
         "vanilla_acoustic": "Vanilla Acoustic Only"
       }
     },
@@ -65,7 +66,8 @@
         "soundscapes": "Soundscapes & Presets",
         "soundscapes.group": {
           "presets": "Presets & Resource Packs",
-          "volumes": "Volumes & Footsteps"
+          "modules": "Sound Modules (Mix & Match)",
+          "volumes": "Module Volumes"
         },
         "reverb_tuning": "Reverb Config",
         "reverb_tuning.group": {
@@ -292,24 +294,40 @@
       "maxSoundStartsPerTick": "Max Sound Starts / Tick",
       "maxSoundStartsPerTick.description": "Per-tick startup budget before excess non-critical sounds are paced to the next tick",
 
-      "soundscapePreset": "Soundscape Preset",
-      "soundscapePreset.description": "Selects built-in ambient, weather, and footstep layers (Unbound All-in-One combines AmbientSounds, Atmosfera, and Presence Footsteps without overlap)",
+      "soundscapePreset": "Soundscape Preset Mode",
+      "soundscapePreset.description": "CUSTOM_MIX lets you freely enable/disable any combination of the 5 audio modules below, or choose a quick preset",
       "autoDetectSoundResourcePacks": "Auto-Detect Sound Resource Packs",
-      "autoDetectSoundResourcePacks.description": "Automatically registers user-installed sound resource packs as presets and avoids overlapping layers",
+      "autoDetectSoundResourcePacks.description": "Automatically registers user-installed sound resource packs as selectable presets",
+      "muteOverlappingBuiltInForResourcePacks": "Auto-Mute Built-In for Resource Packs",
+      "muteOverlappingBuiltInForResourcePacks.description": "When ON, automatically mutes built-in layers covered by an enabled sound resource pack (OFF gives full manual mixing)",
       "activeResourcePackPreset": "Active Resource Pack Preset",
-      "activeResourcePackPreset.description": "AUTO uses any enabled sound resource pack, or specify a pack ID via /usp preset <name>",
-      "ambientVolume": "Ambient Soundscape Volume",
-      "ambientVolume.description": "Volume multiplier for built-in biome, cave, and wildlife ambience",
-      "weatherVolume": "Weather Volume",
-      "weatherVolume.description": "Volume multiplier for rain, wind, and storm layers",
-      "footstepsVolume": "Footsteps Volume",
-      "footstepsVolume.description": "Volume multiplier for surface-aware Presence Footsteps audio",
-      "enablePresenceFootsteps": "Enable Presence Footsteps",
-      "enablePresenceFootsteps.description": "Plays surface-aware footsteps, landings, and foliage brush sounds through the 3D acoustic raytracer",
+      "activeResourcePackPreset.description": "AUTO uses any enabled sound resource pack, or activate one via /usp preset <name>",
+      "enableAmbientSounds": "AmbientSounds Module",
+      "enableAmbientSounds.description": "Enables CreativeMD AmbientSounds biome, cave, underwater, nether, end, and 3D wildlife sounds",
+      "enableAtmosfera": "Atmosfera Module",
+      "enableAtmosfera.description": "Enables Atmosfera continuous stereo forest, grassland, rainforest, desert, swamp, river, shore, foliage rustle, and cave drip beds",
+      "enableDynamicSurroundings": "Dynamic Surroundings Module",
+      "enableDynamicSurroundings.description": "Enables OreCruncher Dynamic Surroundings biome beds, waterfalls, village ambience, cave slides, ice cracks, eagles, woodpeckers, and coyotes",
+      "enableImmersiveWeather": "Immersive Weather Module",
+      "enableImmersiveWeather.description": "Enables surface-aware rain (leaves, glass, metal, water, calm/heavy), sandstorms/blizzards, and 3D rolling thunder",
+      "enablePresenceFootsteps": "Presence Footsteps Module",
+      "enablePresenceFootsteps.description": "Enables 18-surface Presence Footsteps, landings, and foliage brush sounds through the 3D acoustic raytracer",
+      "enableArmorFootsteps": "Armor Clank Footsteps",
+      "enableArmorFootsteps.description": "Adds Dynamic Surroundings armor movement sounds (leather, chain, iron/netherite, diamond) on every step",
       "suppressVanillaFootsteps": "Replace Vanilla Footsteps",
       "suppressVanillaFootsteps.description": "Mutes duplicate vanilla player footsteps when Presence Footsteps is active",
       "indoorRainMuffling": "Indoor Rain Muffling",
-      "indoorRainMuffling.description": "Uses Rust raytracer room enclosure to smoothly muffle outdoor rain and wind when stepping indoors"
+      "indoorRainMuffling.description": "Uses Rust raytracer room enclosure to smoothly muffle outdoor rain and wind when stepping indoors",
+      "ambientVolume": "AmbientSounds Volume",
+      "ambientVolume.description": "Volume multiplier for the AmbientSounds module",
+      "atmosferaVolume": "Atmosfera Volume",
+      "atmosferaVolume.description": "Volume multiplier for the Atmosfera module",
+      "dynamicSurroundingsVolume": "Dynamic Surroundings Volume",
+      "dynamicSurroundingsVolume.description": "Volume multiplier for the Dynamic Surroundings module",
+      "weatherVolume": "Immersive Weather Volume",
+      "weatherVolume.description": "Volume multiplier for rain, sandstorms, blizzards, and thunder",
+      "footstepsVolume": "Footsteps & Armor Volume",
+      "footstepsVolume.description": "Volume multiplier for Presence Footsteps and armor clanks"
     }
   }
 }

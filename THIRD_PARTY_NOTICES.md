@@ -26,5 +26,11 @@ It incorporates or bundles audio assets and upstream code under GPL-3.0-compatib
 - **Copyright:** Copyright (c) 2019 Mine Little Pony
 - **Usage:** Surface-aware footstep, brush, jump, and landing Ogg Vorbis audio assets bundled for the built-in `Presence Footsteps` and `Unbound All-in-One` presets.
 
-## 5. External Resource Pack Compatibility
-Unbound Sound Physics does **not** redistribute CurseForge-restricted resource packs (such as *Immersive Weather Sounds +* or *Dynamic Surroundings Remastered*). Instead, it provides built-in open-licensed presets inspired by those soundscapes and automatically detects any user-installed sound resource packs as selectable presets.
+## 5. Dynamic Surroundings Audio Assets
+- **Source:** https://github.com/OreCruncher/DynamicSurroundings
+- **Author:** OreCruncher
+- **License:** MIT License
+- **Usage:** Biome ambience, 36-file surface-aware weather bank (rain on calm/medium/leaves/glass/metal/water, dust/blizzard wind, thunder), waterfalls, village ambience, underground slides, wildlife, and armor footsteps bundled for the built-in `Dynamic Surroundings`, `Immersive Weather`, and `Presence Footsteps` modules.
+
+## 6. External Resource Pack Compatibility
+Unbound Sound Physics automatically detects any user-installed sound resource packs (such as CurseForge *Immersive Weather Sounds +* or *Dynamic Surroundings Remastered*) and lets players enable or combine them freely alongside built-in modules.
